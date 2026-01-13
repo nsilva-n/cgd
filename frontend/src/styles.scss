@@ -1,0 +1,23 @@
+/* You can add global styles to this file, and also import other style files */
+@use "tailwindcss";
+
+/* 🌤️ Soft animated background for all pages */
+body {
+  background: linear-gradient(135deg, #bfc4e2, #eef2ff, #1b532c);
+  background-size: 400% 400%;
+  animation: softMove 15s ease infinite;
+  min-height: 100vh;
+}
+
+/* Gentle gradient motion */
+@keyframes softMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
