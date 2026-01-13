@@ -7,11 +7,13 @@ import pt.example.banking.domain.exceptions.InsufficientFundsException;
 import pt.example.banking.domain.model.Account;
 import pt.example.banking.domain.repository.AccountRepository;
 
+import java.util.Optional;
+
 @RequiredArgsConstructor
 @Service
 public class AccountService {
 
-    private final AccountRepository repository;
+    private final AccountRepository repository ;
 
     public double transfer(Long fromId, Long toId, double amount) {
         Account from = repository.findById(fromId)
@@ -38,5 +40,14 @@ public class AccountService {
         if (amount < 100) return 1.0;
         else if (amount < 500) return amount * 0.01;
         else return amount * 0.005;
+    }
+
+    public Account getAccount(long id)
+    {
+        Account a = repository.findById(id)
+            .orElseThrow(() -> new AccountNotFoundException(id));
+
+
+//        return new Account(id, "ola", 10);
     }
 }
